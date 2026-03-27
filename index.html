@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Daily Planner System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="Logo.png" type="image/png">
+</head>
+<body>
+
+<button id="modeToggle" onclick="toggleMode()">🌙 Dark Mode</button>
+
+<h1>Daily Planner System</h1>
+
+<div class="container">
+
+    <!-- Input Section -->
+    <div class="form-section">
+        <input type="text" id="taskTitle" placeholder="Task Title">
+        <textarea id="taskDesc" placeholder="Task Description"></textarea>
+        <input type="date" id="taskDate">
+        <input type="time" id="taskTime">
+
+        <select id="taskPriority">
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+        </select>
+
+        <button onclick="addTask()">Add Task</button>
+        <button onclick="clearAll()">Clear All</button>
+    </div>
+
+    <!-- Active Tasks -->
+    <h2>📌 Active Tasks</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Title</th><th>Description</th><th>Date</th><th>Time</th>
+                <th>Priority</th><th>Status</th><th>Time Left</th><th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="taskBody"></tbody>
+    </table>
+
+    <!-- Completed Tasks -->
+    <h2>✅ Completed</h2>
+    <table>
+        <tbody id="completedBody"></tbody>
+    </table>
+
+    <!-- Overdue Tasks -->
+    <h2>⚠️ Overdue</h2>
+    <table>
+        <tbody id="unfinishedBody"></tbody>
+    </table>
+
+</div>
+
+<!-- Alarm Audio -->
+<audio id="alarmSound" src="Alarm.m4a" preload="auto"></audio>
+
+<script src="script.js"></script>
+</body>
+</html>
